@@ -1,0 +1,9 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+data/*.db*
+frontend/node_modules
+frontend/dist
+sample_data/synthetic_100k.jsonl
+.git

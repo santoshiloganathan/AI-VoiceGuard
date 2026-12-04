@@ -1,0 +1,18 @@
+services:
+  voiceguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-voiceguard
+    ports:
+      - "8000:8000"
+    environment:
+      - VOICEGUARD_ENV=production
+      - VOICEGUARD_DB_URL=sqlite:///./data/voiceguard.db
+      - VOICEGUARD_AUTO_LOAD_SAMPLE_DATA=true
+      - VOICEGUARD_SAMPLE_DATA_PATH=sample_data/sample_calls.jsonl
+      - VOICEGUARD_LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./benchmarks:/app/benchmarks
+    restart: unless-stopped
